@@ -9,7 +9,7 @@ export const PERSONAL_INFO = {
   email: "deepakkrishnark@gmail.com",
   github: "https://github.com/DeepakKrishna-DK",
   linkedin: "https://www.linkedin.com/in/deepak-p-s",
-  resumeUrl: "https://drive.google.com/file/d/1mFXCNcINc9AVwXZYjEl5NRG4jx5npiwO/view?usp=sharing",
+  resumeUrl: "https://drive.google.com/file/d/1t7hQbt1ogibAEUu7MJFeF7KHxym8UCCb/view?usp=sharing",
 };
 
 export const META_DATA = {
