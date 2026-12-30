@@ -16,7 +16,7 @@ export default function Home() {
     <div className="relative min-h-screen overflow-x-hidden">
       <CyberCanvas />
       <Navbar />
-      <main>
+      <main id="main-content" tabIndex={-1} className="outline-none">
         <Hero />
         <div className="divider mx-6" />
         <About />

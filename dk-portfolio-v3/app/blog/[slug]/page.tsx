@@ -1,12 +1,13 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, Calendar, Clock, Tag, Users, ArrowUpRight, BookOpen, FileText, Share2 } from "lucide-react";
+import { ArrowLeft, Calendar, Clock, Tag, Users, ArrowUpRight } from "lucide-react";
 import ShareModal from "@/components/ui/ShareModal";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import CyberCanvas from "@/components/canvas/CyberCanvas";
 import { getPostSlugs, getPostBySlug, getAllPosts } from "@/lib/mdx";
+import { PERSONAL_INFO, SITE_URL } from "@/lib/data";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 
@@ -20,24 +21,27 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const post = getPostBySlug(slug);
   if (!post) return { title: "Not Found" };
 
-  const siteUrl = "https://dk-portfolio.vercel.app";
-
   return {
-    title: `${post.meta.title} | Deepak P S - Research & Insights`,
+    title: `${post.meta.title} | ${PERSONAL_INFO.name} — Research & Insights`,
     description: post.meta.excerpt,
+    alternates: {
+      canonical: `/blog/${slug}`,
+    },
     openGraph: {
       title: post.meta.title,
       description: post.meta.excerpt,
-      url: `${siteUrl}/blog/${slug}`,
+      url: `${SITE_URL}/blog/${slug}`,
       type: "article",
       publishedTime: post.meta.date,
-      authors: ["Deepak P S"],
+      authors: [PERSONAL_INFO.name],
+      images: [{ url: "/port-logo.png", width: 512, height: 512, alt: post.meta.title }],
     },
     twitter: {
       card: "summary_large_image",
       title: post.meta.title,
       description: post.meta.excerpt,
-    }
+      images: ["/port-logo.png"],
+    },
   };
 }
 
@@ -51,7 +55,21 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const allPosts = getAllPosts();
   
   // Create share URL
-  const shareUrl = `https://dk-portfolio.vercel.app/blog/${slug}`;
+  const shareUrl = `${SITE_URL}/blog/${slug}`;
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.excerpt,
+    datePublished: post.date,
+    url: shareUrl,
+    author: {
+      "@type": "Person",
+      name: PERSONAL_INFO.name,
+      url: SITE_URL,
+    },
+    keywords: post.tags?.join(", "),
+  };
 
   // Calculate related posts based on shared concepts (tags)
   const relatedPosts = allPosts
@@ -83,19 +101,23 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   return (
     <div className="relative min-h-screen overflow-x-hidden">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
       <CyberCanvas />
       <Navbar />
-      <main className="pt-24 pb-20 min-h-screen">
+      <main id="main-content" tabIndex={-1} className="pt-24 pb-20 min-h-screen outline-none">
       <div className="max-w-5xl mx-auto px-4 md:px-8 relative z-10">
         {/* Back */}
         <Link href="/blog" className="inline-flex items-center gap-2 text-sm font-mono text-[#00E5FF] hover:text-[#00FF66] transition-colors mb-8 group">
-          <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> BACK TO LOGS
+          <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" aria-hidden="true" /> BACK TO LOGS
         </Link>
 
         {/* Classification Header */}
         <div className="mb-8 font-mono text-xs sm:text-sm text-[#00FF66] border-y border-dashed border-[#00FF66]/30 bg-[#00FF66]/5 px-4 py-2 uppercase tracking-widest flex justify-between items-center shadow-[0_0_15px_rgba(0,255,102,0.05)]">
-          <span className="flex items-center gap-2"><span className="w-2 h-2 rounded-full bg-[#00FF66] animate-pulse"></span> STATUS: DECLASSIFIED</span>
-          <span className="opacity-50 hidden sm:inline-block">// REF: {slug.substring(0, 10).toUpperCase()}</span>
+          <span className="flex items-center gap-2"><span className="w-2 h-2 rounded-full bg-[#00FF66] animate-pulse" aria-hidden="true"></span> STATUS: DECLASSIFIED</span>
+          <span className="opacity-70 hidden sm:inline-block">{`// REF: ${slug.substring(0, 10).toUpperCase()}`}</span>
         </div>
 
         {/* Header */}

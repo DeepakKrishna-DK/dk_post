@@ -1,5 +1,9 @@
 // Central data store — all portfolio content for dk-portfolio-v3
 
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL || "https://dkrshn.vercel.app"
+).replace(/\/+$/, "");
+
 export const PERSONAL_INFO = {
   name: "Deepak P S",
   firstName: "Deepak",
@@ -67,8 +71,7 @@ export const ABOUT_DATA = {
 export const CONTACT_DATA = {
   availability: "Available for new opportunities",
   heading: "Let's build something \nsecure.",
-  subheading: "I'm actively seeking SOC Analyst, Security Engineer, Security Analyst, Security Research, Penestration Tester internships, blue-team roles, and cybersecurity research opportunities. Open to collaboration on security projects.",
-  formEndpoint: process.env.NEXT_PUBLIC_FORMSPREE_URL || ""
+  subheading: "I'm actively seeking SOC Analyst, Security Engineer, Security Analyst, Security Research, Penetration Tester internships, blue-team roles, and cybersecurity research opportunities. Open to collaboration on security projects.",
 };
 
 export const FOOTER_DATA = {

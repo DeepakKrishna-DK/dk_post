@@ -2,11 +2,11 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight, GitBranch, Shield, Lock, Server, Bug, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowUpRight, GitBranch, Shield, Lock, Server, ChevronLeft, ChevronRight } from "lucide-react";
 import { TiltCard } from "../ui/TiltCard";
 import { PROJECTS } from "@/lib/data";
 
-const easeOutExpo = [0.16, 1, 0.3, 1] as any;
+const easeOutExpo = [0.16, 1, 0.3, 1] as const;
 
 // Map specific icons to project slugs since data.ts doesn't store components
 const getProjectIcon = (slug: string) => {
@@ -41,6 +41,15 @@ export default function Projects() {
     }, 4000);
     return () => clearInterval(interval);
   }, [isPaused, isModalOpen, active]);
+
+  useEffect(() => {
+    if (!isModalOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsModalOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isModalOpen]);
 
   const handleNext = () => setActive((prev) => (prev === PROJECTS.length - 1 ? 0 : prev + 1));
   const handlePrev = () => setActive((prev) => (prev === 0 ? PROJECTS.length - 1 : prev - 1));
@@ -189,27 +198,35 @@ export default function Projects() {
         {/* Controls */}
         <div className="flex items-center justify-center gap-6 mt-8 relative z-50">
           <button
+            type="button"
             onClick={handlePrev}
-            className="w-12 h-12 rounded-full border border-white/10 bg-white/[0.02] backdrop-blur-md flex items-center justify-center text-white/50 hover:text-[#00F5FF] hover:border-[#00F5FF]/50 hover:bg-[#00F5FF]/10 hover:shadow-[0_0_15px_rgba(0,245,255,0.2)] transition-all active:scale-95"
+            aria-label="Previous project"
+            className="w-12 h-12 rounded-full border border-white/10 bg-white/[0.02] backdrop-blur-md flex items-center justify-center text-white/60 hover:text-[#00F5FF] hover:border-[#00F5FF]/50 hover:bg-[#00F5FF]/10 hover:shadow-[0_0_15px_rgba(0,245,255,0.2)] transition-all active:scale-95"
           >
-            <ChevronLeft className="w-6 h-6" />
+            <ChevronLeft className="w-6 h-6" aria-hidden="true" />
           </button>
 
-          <div className="flex gap-2">
-            {PROJECTS.map((_, i) => (
+          <div className="flex gap-2" role="tablist" aria-label="Select project slide">
+            {PROJECTS.map((project, i) => (
               <button
-                key={i}
+                type="button"
+                key={project.slug}
+                role="tab"
+                aria-selected={i === active}
+                aria-label={`Show ${project.name}`}
                 onClick={() => setActive(i)}
-                className={`h-2 rounded-full transition-all duration-300 ${i === active ? "w-8 bg-[#00F5FF] shadow-[0_0_10px_#00F5FF]" : "w-2 bg-white/20 hover:bg-white/40"}`}
+                className={`h-2.5 rounded-full transition-all duration-300 ${i === active ? "w-8 bg-[#00F5FF] shadow-[0_0_10px_#00F5FF]" : "w-2.5 bg-white/25 hover:bg-white/45"}`}
               />
             ))}
           </div>
 
           <button
+            type="button"
             onClick={handleNext}
-            className="w-12 h-12 rounded-full border border-white/10 bg-white/[0.02] backdrop-blur-md flex items-center justify-center text-white/50 hover:text-[#00F5FF] hover:border-[#00F5FF]/50 hover:bg-[#00F5FF]/10 hover:shadow-[0_0_15px_rgba(0,245,255,0.2)] transition-all active:scale-95"
+            aria-label="Next project"
+            className="w-12 h-12 rounded-full border border-white/10 bg-white/[0.02] backdrop-blur-md flex items-center justify-center text-white/60 hover:text-[#00F5FF] hover:border-[#00F5FF]/50 hover:bg-[#00F5FF]/10 hover:shadow-[0_0_15px_rgba(0,245,255,0.2)] transition-all active:scale-95"
           >
-            <ChevronRight className="w-6 h-6" />
+            <ChevronRight className="w-6 h-6" aria-hidden="true" />
           </button>
         </div>
       </div>
@@ -222,6 +239,9 @@ export default function Projects() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setIsModalOpen(false)}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="project-modal-title"
             className="bg-[#020408]/90 backdrop-blur-xl p-4 md:p-8 fixed inset-0 z-[200] grid place-items-center overflow-y-auto cursor-pointer"
           >
             <motion.div
@@ -237,13 +257,13 @@ export default function Projects() {
                 const ActiveIcon = getProjectIcon(project.slug);
                 return (
                   <>
-                    <ActiveIcon className="text-white/5 rotate-12 w-64 h-64 absolute z-0 -top-12 -right-12 pointer-events-none" />
+                    <ActiveIcon className="text-white/5 rotate-12 w-64 h-64 absolute z-0 -top-12 -right-12 pointer-events-none" aria-hidden="true" />
                     <div className="relative z-10">
                       <div className="w-16 h-16 mb-6 rounded-full flex items-center justify-center border border-[#00F5FF]/30 bg-[#00F5FF]/10 text-[#00F5FF] shadow-[0_0_20px_rgba(0,245,255,0.2)]">
-                        <ActiveIcon className="w-8 h-8" />
+                        <ActiveIcon className="w-8 h-8" aria-hidden="true" />
                       </div>
 
-                      <h3 className="font-sans text-3xl md:text-4xl font-black uppercase mb-1 drop-shadow-md text-[#00F5FF]">
+                      <h3 id="project-modal-title" className="font-sans text-3xl md:text-4xl font-black uppercase mb-1 drop-shadow-md text-[#00F5FF]">
                         {project.name}
                       </h3>
                       <div className="font-mono text-xs text-white/50 mb-6 font-bold">

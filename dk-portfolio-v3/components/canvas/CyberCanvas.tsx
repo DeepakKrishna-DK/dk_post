@@ -10,12 +10,24 @@ export default function CyberCanvas() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let animId: number;
-    let W = 0, H = 0;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) return;
 
-    interface Node { x: number; y: number; vx: number; vy: number; r: number; pulse: number; }
+    let animId = 0;
+    let W = 0;
+    let H = 0;
+
+    interface Node {
+      x: number;
+      y: number;
+      vx: number;
+      vy: number;
+      r: number;
+      pulse: number;
+    }
+
     const nodes: Node[] = [];
-    const COUNT = typeof window !== "undefined" && window.innerWidth < 768 ? 24 : 48;
+    const getCount = () => (window.innerWidth < 768 ? 20 : 42);
 
     const resize = () => {
       W = canvas.width = window.innerWidth;
@@ -24,7 +36,8 @@ export default function CyberCanvas() {
 
     const spawn = () => {
       nodes.length = 0;
-      for (let i = 0; i < COUNT; i++) {
+      const count = getCount();
+      for (let i = 0; i < count; i++) {
         nodes.push({
           x: Math.random() * W,
           y: Math.random() * H,
@@ -36,13 +49,22 @@ export default function CyberCanvas() {
       }
     };
 
+    const handleResize = () => {
+      resize();
+      spawn();
+    };
+
     resize();
     spawn();
 
     const draw = () => {
+      if (document.hidden) {
+        animId = requestAnimationFrame(draw);
+        return;
+      }
+
       ctx.clearRect(0, 0, W, H);
 
-      // Update + draw nodes
       for (const n of nodes) {
         n.x += n.vx;
         n.y += n.vy;
@@ -60,12 +82,13 @@ export default function CyberCanvas() {
         ctx.shadowBlur = 0;
       }
 
-      // Draw edges
       const EDGE_DIST = 180;
       for (let i = 0; i < nodes.length; i++) {
         for (let j = i + 1; j < nodes.length; j++) {
-          const a = nodes[i], b = nodes[j];
-          const dx = a.x - b.x, dy = a.y - b.y;
+          const a = nodes[i];
+          const b = nodes[j];
+          const dx = a.x - b.x;
+          const dy = a.y - b.y;
           const dist = Math.sqrt(dx * dx + dy * dy);
           if (dist < EDGE_DIST) {
             const alpha = (1 - dist / EDGE_DIST) * 0.18;
@@ -82,11 +105,12 @@ export default function CyberCanvas() {
       animId = requestAnimationFrame(draw);
     };
 
-    window.addEventListener("resize", () => { resize(); spawn(); });
-    draw();
+    window.addEventListener("resize", handleResize, { passive: true });
+    animId = requestAnimationFrame(draw);
+
     return () => {
       cancelAnimationFrame(animId);
-      window.removeEventListener("resize", resize);
+      window.removeEventListener("resize", handleResize);
     };
   }, []);
 

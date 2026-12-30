@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
-import { BlogPost } from './blog-data'; // Ensure we use the same type or export a new one
+import type { BlogPost } from './blog-data'; // Ensure we use the same type or export a new one
 
 const POSTS_PATH = path.join(process.cwd(), 'content', 'blog');
 

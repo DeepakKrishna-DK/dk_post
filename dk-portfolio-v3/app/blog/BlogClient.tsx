@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { motion, Variants } from "framer-motion";
 import Link from "next/link";
-import { ArrowUpRight, Clock, Calendar, Search, Filter } from "lucide-react";
+import { ArrowUpRight, Clock, Calendar, Search } from "lucide-react";
 import { BlogPost } from "@/lib/blog-data";
 import { SplitText } from "@/components/ui/fancy-components";
 import { TiltCard } from "@/components/ui/TiltCard";
@@ -123,12 +123,17 @@ export default function BlogClient({ posts }: BlogClientProps) {
             ))}
           </div>
           <div className="relative w-full md:w-auto">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted" />
+            <label htmlFor="blog-search" className="sr-only">
+              Search articles
+            </label>
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted" aria-hidden="true" />
             <input
+              id="blog-search"
+              type="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search articles..."
-              className="pl-10 pr-4 py-2.5 bg-background/50 border border-white/10 rounded-xl text-sm text-white placeholder-muted/50 focus:outline-none focus:border-primary/50 focus:shadow-[0_0_15px_rgba(0,229,255,0.2)] w-full md:w-64 transition-all"
+              className="pl-10 pr-4 py-2.5 bg-background/50 border border-white/10 rounded-xl text-sm text-white placeholder-muted/70 focus:outline-none focus:border-primary/50 focus:shadow-[0_0_15px_rgba(0,229,255,0.2)] w-full md:w-64 transition-all"
             />
           </div>
         </motion.div>

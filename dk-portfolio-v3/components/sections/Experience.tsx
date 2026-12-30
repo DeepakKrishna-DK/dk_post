@@ -23,7 +23,7 @@ function LinkedinIcon({ className }: { className?: string }) {
 }
 
 const VIEWPORT = { once: true, margin: "-100px" };
-const easeOutExpo = [0.16, 1, 0.3, 1] as any;
+const easeOutExpo = [0.16, 1, 0.3, 1] as const;
 
 export default function Experience() {
   const containerRef = useRef<HTMLDivElement>(null);

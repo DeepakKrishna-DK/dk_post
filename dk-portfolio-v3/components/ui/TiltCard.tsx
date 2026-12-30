@@ -26,16 +26,12 @@ export const TiltCard = ({ children, className }: { children: React.ReactNode; c
     const checkMobile = () => {
       const mobile = window.innerWidth < 768;
       setIsMobile(mobile);
-      if (mobile) {
-        hover.set(0.6); // Keep AR border permanently visible on mobile
-      } else {
-        hover.set(0);
-      }
+      hover.set(mobile ? 0.6 : 0);
     };
     checkMobile();
     window.addEventListener("resize", checkMobile, { passive: true });
     return () => window.removeEventListener("resize", checkMobile);
-  }, []);
+  }, [hover]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (isMobile || !ref.current) return;

@@ -82,7 +82,9 @@ export default function Certifications() {
           viewport={VIEWPORT} transition={{ delay: 0.3, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="mt-12 card p-8 sm:p-10"
         >
-          <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/40 mb-6 font-bold">// Education Details</div>
+          <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/60 mb-6 font-bold">
+            {"// Education Details"}
+          </div>
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
               <h3 className="text-xl sm:text-2xl font-bold text-white mb-2">

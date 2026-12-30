@@ -59,6 +59,11 @@
   }
 
   ::selection { background: rgba(0,200,255,0.2); color: #00C8FF; }
+
+  :focus-visible {
+    outline: 2px solid #00F5FF;
+    outline-offset: 3px;
+  }
 }
 
 @layer utilities {
@@ -207,6 +212,33 @@
 
   .divider { border-top: 1px solid rgba(0,200,255,0.07); }
 
+  .glass-panel {
+    background: rgba(4, 12, 20, 0.72);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+  }
+
+  .text-gradient-cyber {
+    background: linear-gradient(135deg, #E8F4F8 0%, #00F5FF 55%, #00FF7F 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-family: var(--font-jetbrains-mono), monospace;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
   /* Prose overrides */
   .prose-cyber {
     --tw-prose-body: #94A3B8;
@@ -259,6 +291,18 @@
 @keyframes marqueeL {
   0%   { transform:translateX(0); }
   100% { transform:translateX(-50%); }
+}
+@keyframes gridScroll {
+  0%   { background-position: 0px 0px; }
+  100% { background-position: 60px 60px; }
+}
+
+.bg-grid-scroll {
+  background-image:
+    linear-gradient(rgba(0,245,255,1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,245,255,1) 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: gridScroll 20s linear infinite;
 }
 
 /* Mobile perf */
