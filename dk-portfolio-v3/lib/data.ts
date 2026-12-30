@@ -9,7 +9,7 @@ export const PERSONAL_INFO = {
   email: "deepakkrishnark@gmail.com",
   github: "https://github.com/DeepakKrishna-DK",
   linkedin: "https://www.linkedin.com/in/deepak-p-s",
-  resumeUrl: "https://drive.google.com/file/d/1t7hQbt1ogibAEUu7MJFeF7KHxym8UCCb/view?usp=sharing",
+  resumeUrl: "https://drive.google.com/file/d/1XoHxSynfRBEDhxhjXTDesuwnz73BjVBH/view?usp=sharing",
 };
 
 export const META_DATA = {
@@ -429,12 +429,42 @@ export const SKILL_BARS = [
   { name: "Secure SDLC & Code Review", value: 85 },
 ];
 
-export const EXPERIENCE = [
+export interface ExperienceLink {
+  label: string;
+  href: string;
+  type?: "linkedin" | "github" | "external";
+}
+
+export interface ExperienceItem {
+  role: string;
+  org: string;
+  when: string;
+  current: boolean;
+  bullets: string[];
+  tools: string[];
+  links?: ExperienceLink[];
+}
+
+export const EXPERIENCE: ExperienceItem[] = [
+  {
+    role: "Founder",
+    org: "TwinCiphers Security Collective",
+    when: "2025 – Present",
+    current: true,
+    bullets: [
+      "Lead an open-source security research collective publishing defensive tools, collaborative projects, and technical forums."
+    ],
+    tools: ["Security Research", "Defensive Tools", "Open Source", "Threat Intelligence", "Technical Forums"],
+    links: [
+      { label: "LinkedIn", href: "https://www.linkedin.com/company/twinciphers-security-collective", type: "linkedin" },
+      { label: "GitHub", href: "https://github.com/TwinCiphers", type: "github" },
+    ],
+  },
   {
     role: "Technical Lead",
-    org: "Club of Programmers (COPS)",
-    when: "AUG 2025 - Present",
-    current: true,
+    org: "Club of Programmers (COPS), CBIT",
+    when: "APR 2025 – OCT 2026",
+    current: false,
     bullets: [
       "Defined the technical roadmap and enforced secure SDLC across active club projects spanning cybersecurity, AI, and web systems.",
       "Ran code reviews for security vulnerabilities and applied threat modelling, maintaining zero critical vulnerabilities in submitted deliverables.",
@@ -484,5 +514,5 @@ export const CERTS = [
   { name: "AWS", issuer: "Exploring AWS — CBIT × Intellicert · Feb 2026", color: "#FF6B35", type: "cert" },
   { name: "VERTEX AI", issuer: "Prompt Design in Vertex AI — Google / Credly · Apr 2025", color: "#00C8FF", type: "cert" },
   { name: "CYBER", issuer: "Introduction to Cyber Security — Agratas EduTech · 2024", color: "#8B5CF6", type: "cert" },
-  { name: "COPS LEAD", issuer: "Technical Lead — COPS, CBIT Kolar · 2025–Present", color: "#00FF7F", type: "role" },
+  { name: "COPS LEAD", issuer: "Technical Lead — COPS, CBIT Kolar · Apr 2025–Oct 2026", color: "#00FF7F", type: "role" },
 ];

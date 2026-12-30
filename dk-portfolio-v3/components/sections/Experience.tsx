@@ -1,8 +1,26 @@
 "use client";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { EXPERIENCE } from "@/lib/data";
-import { Code2 } from "lucide-react";
+import { Code2, ExternalLink } from "lucide-react";
 import { useRef } from "react";
+
+function GithubIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+      <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+    </svg>
+  );
+}
+
+function LinkedinIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+      <rect width="4" height="12" x="2" y="9" />
+      <circle cx="4" cy="4" r="2" />
+    </svg>
+  );
+}
 
 const VIEWPORT = { once: true, margin: "-100px" };
 const easeOutExpo = [0.16, 1, 0.3, 1] as any;
@@ -18,6 +36,7 @@ export default function Experience() {
 
   const getBadge = (role: string) => {
     const lower = role.toLowerCase();
+    if (lower.includes("founder")) return "Founder";
     if (lower.includes("lead")) return "Leadership";
     if (lower.includes("research")) return "Research";
     if (lower.includes("intern")) return "Internship";
@@ -123,6 +142,30 @@ export default function Experience() {
                       <span className="text-white/60 group-hover:text-white/80 transition-colors duration-300">{e.tools.join(", ")}</span>
                     </div>
                   </div>
+
+                  {e.links && e.links.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-3 mt-5 pt-4 border-t border-white/10">
+                      {e.links.map((link) => (
+                        <a
+                          key={link.href}
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-white/10 bg-white/[0.03] text-xs font-medium text-white/80 hover:text-[#00F5FF] hover:border-[#00F5FF]/40 hover:bg-[#00F5FF]/5 transition-all duration-300"
+                        >
+                          {link.type === "linkedin" ? (
+                            <LinkedinIcon className="w-3.5 h-3.5 text-[#00F5FF]" />
+                          ) : link.type === "github" ? (
+                            <GithubIcon className="w-3.5 h-3.5 text-[#00F5FF]" />
+                          ) : (
+                            <ExternalLink className="w-3.5 h-3.5 text-[#00F5FF]" />
+                          )}
+                          <span>{link.label}</span>
+                          <ExternalLink className="w-3 h-3 opacity-60" />
+                        </a>
+                      ))}
+                    </div>
+                  )}
 
                 </div>
               </motion.div>
