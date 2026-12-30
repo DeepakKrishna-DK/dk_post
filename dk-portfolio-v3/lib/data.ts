@@ -511,11 +511,26 @@ export const EXPERIENCE: ExperienceItem[] = [
   },
 ];
 
-export const CERTS = [
+export interface CertItem {
+  name: string;
+  shortName?: string;
+  issuer: string;
+  color: string;
+  type: "award" | "cert" | "role";
+}
+
+export const CERTS: CertItem[] = [
   { name: "ICNEXT'26", issuer: "Best Research Paper · ICNEXT'26 · May 2026", color: "#D4AF37", type: "award" },
   { name: "MS·AICTE", issuer: "Microsoft Elevate × AICTE — Azure, Cloud Admin, AI/ML · Feb 2026", color: "#00C8FF", type: "cert" },
   { name: "AWS", issuer: "Exploring AWS — CBIT × Intellicert · Feb 2026", color: "#FF6B35", type: "cert" },
   { name: "VERTEX AI", issuer: "Prompt Design in Vertex AI — Google / Credly · Apr 2025", color: "#00C8FF", type: "cert" },
   { name: "CYBER", issuer: "Introduction to Cyber Security — Agratas EduTech · 2024", color: "#8B5CF6", type: "cert" },
   { name: "COPS LEAD", issuer: "Technical Lead — COPS, CBIT Kolar · Apr 2025–Oct 2026", color: "#00FF7F", type: "role" },
+];
+
+export const ADDITIONAL_CERTS: CertItem[] = [
+  { name: "NCRTEST'25", shortName: "NCR'25", issuer: "National Conference NCRTEST'25 · May 2025", color: "#D4AF37", type: "cert" },
+  { name: "NPTEL", issuer: "CyberSecurity and Privacy — NPTEL · 2026", color: "#00C8FF", type: "cert" },
+  { name: "SDP · CBIT", shortName: "SDP", issuer: "Student Development Programme — CBIT Kolar · Sep 2026", color: "#00FF7F", type: "cert" },
+  { name: "OPSWAT", issuer: "Introduction to Critical Infrastructure Protection — OPSWAT Academy · Issued Jun 2026", color: "#8B5CF6", type: "cert" },
 ];

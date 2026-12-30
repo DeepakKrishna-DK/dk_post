@@ -7,7 +7,7 @@ import {
   isDuplicateSubmission,
   resetRateLimiterForTests,
 } from "../lib/contact-validation.ts";
-import { EXPERIENCE, PAPERS, PERSONAL_INFO, PROJECTS, SITE_URL } from "../lib/data.ts";
+import { ADDITIONAL_CERTS, CERTS, EXPERIENCE, PAPERS, PERSONAL_INFO, PROJECTS, SITE_URL } from "../lib/data.ts";
 import { getAllPosts, getPostBySlug } from "../lib/mdx.ts";
 
 test("sanitizeText strips control chars and angle brackets", () => {
@@ -75,6 +75,8 @@ test("portfolio data integrity checks pass", () => {
   assert.ok(EXPERIENCE.length >= 4);
   assert.ok(PROJECTS.length >= 5);
   assert.ok(PAPERS.length >= 3);
+  assert.equal(CERTS.length, 6);
+  assert.equal(ADDITIONAL_CERTS.length, 4);
 
   const slugs = new Set(PROJECTS.map((p) => p.slug));
   assert.equal(slugs.size, PROJECTS.length);
